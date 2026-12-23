@@ -39,6 +39,31 @@ int double_remove_node(struct doubleNode **head, struct doubleNode **tail, struc
     return 0;
 }
 
+struct doubleNode * double_remove_index(struct doubleNode **head, struct doubleNode **tail, int index){
+
+    if (*head == NULL){
+        return 1;
+    } else if (index == 0){
+        *head = (*head)->next;
+        (*head)->last = NULL;
+    }
+    struct doubleNode *curr = *head;
+    int curr_index = 0;
+    while (curr != NULL){
+        if (curr_index == index){
+            if (curr == NULL){
+                return NULL;
+            } else {
+                curr->last->next = curr->next;
+                curr->next->last = curr->last;
+                return curr;
+            }
+        }
+    }
+    return NULL;
+
+}
+
 int double_insert_index(struct doubleNode **head, struct doubleNode **tail, struct doubleNode *target, int index){
     struct doubleNode *curr = *head;
     struct doubleNode *last = NULL;
@@ -71,9 +96,20 @@ int double_insert_index(struct doubleNode **head, struct doubleNode **tail, stru
     return 1;
 }
 
+struct doubleNode *double_search_index(struct doubleNode **head, int index){
+    struct doubleNode *curr = *head;
+    int curr_index = 0;
+    while (curr != NULL){
+        if (curr_index == index){
+            return curr;
+        }
+        curr = curr->next;
+    }
+    return NULL;
+}
 
 // This should be modified for whatever it's being adapted for. It returns an entry in the linkedList
-struct doubleNode *double_search(struct doubleNode **head, int data){
+struct doubleNode *double_search_value(struct doubleNode **head, int data){
     struct doubleNode *curr = *head;
     while (curr != NULL){
         if (curr->data == data){
@@ -83,3 +119,4 @@ struct doubleNode *double_search(struct doubleNode **head, int data){
     }
     return NULL;
 }
+
